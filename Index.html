@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EXIMRA Catalog</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --gold: #c5a059; --dark: #121212; }
+        body { background: var(--dark); color: white; font-family: 'Poppins', sans-serif; margin: 0; padding-bottom: 50px; }
+        
+        .header { padding: 40px 20px; text-align: center; border-bottom: 1px solid var(--gold); }
+        .header h1 { margin: 0; letter-spacing: 2px; color: var(--gold); font-size: 24px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; }
+        .card { background: #1e1e1e; border-radius: 12px; overflow: hidden; border: 1px solid #333; }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-info { padding: 10px; text-align: center; font-size: 14px; }
+
+        /* Full Screen Overlay */
+        .viewer { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; 
+        }
+        .viewer img { max-width: 90%; max-height: 80%; border: 2px solid var(--gold); border-radius: 8px; }
+        .close { position: absolute; top: 40px; right: 20px; font-size: 30px; color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>EXIMRA TRADE</h1>
+    <p style="font-size: 12px; opacity: 0.7;">Size: 0.53*9.5 m (±0%)</p>
+</div>
+
+<div class="grid">
+    <div class="card" onclick="view('MC4111', 'img1.jpg')">
+        <img src="img1.jpg" alt="MC4111">
+        <div class="card-info">MC4111 [cite: 10]</div>
+    </div>
+    <div class="card" onclick="view('88151', 'img2.jpg')">
+        <img src="img2.jpg" alt="88151">
+        <div class="card-info">88151 [cite: 81]</div>
+    </div>
+</div>
+
+<div id="viewer" class="viewer" onclick="this.style.display='none'">
+    <span class="close">&times;</span>
+    <img id="fullImg">
+</div>
+
+<script>
+    function view(model, src) {
+        document.getElementById('fullImg').src = src;
+        document.getElementById('viewer').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
